@@ -544,8 +544,10 @@ Estas decisiones bloquean varias tareas. No las resuelva por su cuenta:
 
 ## Limpieza del recorrido de demostración
 
-- [x] Ocultar el botón de inicio sin eliminarlo ni retirar el recorrido, por petición del usuario
-      (27 de noviembre de 2026).
+- [x] Volver a mostrar el botón “Iniciar recorrido de muestra”, por petición del usuario
+      (5 de diciembre de 2026). Se retiraron el atributo `hidden` y la clase homónima; en móvil
+      subió a `bottom-20` para no quedar bajo el indicador de desarrollo de Next.js. Los 16 pasos
+      del recorrido se probaron en Chrome.
 
 > Ejecutar solo cuando el recorrido para Gero ya no se necesite. No retirar el carrito, el checkout
 > de demostración, la guía pública ni la vista de precios.

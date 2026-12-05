@@ -357,9 +357,9 @@ El recorrido para Gero vive en `features/demo-tour/` y está aislado del resto d
 - **Activación:** solo se muestra si `NEXT_PUBLIC_ENABLE_DEMO_TOUR=true` en el entorno de
   `pnpm dev` o de `pnpm build`. Con `false`, vacío o ausente no se monta el controlador, no aparece
   el botón y no se carga Driver.js.
-- **Inicio:** el botón “Iniciar recorrido de muestra” está oculto por petición del usuario;
-  se conserva en `features/demo-tour/demo-tour-button.tsx`. Nunca se inicia automáticamente.
-  Al restaurarlo y comenzar, vuelve a la portada y arranca en el paso 1.
+- **Inicio:** el botón “Iniciar recorrido de muestra” está visible cuando la flag está activa.
+  Al comenzar desde cualquier ruta, vuelve a la portada y arranca en el paso 1. Nunca se inicia
+  automáticamente.
 - **Reinicio y salida:** “Salir” cierra el recorrido en cualquier paso; “Finalizar recorrido” lo
   cierra al terminar. Ambos limpian overlays, listeners y el paso guardado. No hay reanudación
   automática después de recargar la página.
@@ -377,8 +377,9 @@ El recorrido para Gero vive en `features/demo-tour/` y está aislado del resto d
   `sessionStorage` (`lazox:demo-tour:v1`). Nunca se guardan datos personales, de pago o del carrito.
 - **Último paso:** popover centrado sin elemento resaltado. Ofrece “Finalizar recorrido” y, como
   opción, “Volver al inicio”.
-- **Responsive:** el botón se coloca abajo a la izquierda en el celular y abajo a la derecha en
-  escritorio, lejos del botón de WhatsApp. Validar que no tape contenido esencial.
+- **Responsive:** el botón se coloca arriba del indicador de desarrollo de Next.js, a la izquierda,
+  en el celular, y abajo a la derecha en escritorio, lejos del botón de WhatsApp. Validar que no
+  tape contenido esencial.
 
 Qué es real y qué es simulado:
 
