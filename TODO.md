@@ -5,7 +5,7 @@
 > **Regla:** no marque una tarea como completada sin verificarla. Al cerrar una tarea, agregue una
 > nota breve con la fecha y la evidencia (comando, ruta o aprobación recibida).
 
-**Última actualización:** 26 de noviembre de 2026.
+**Última actualización:** 5 de diciembre de 2026.
 
 ## Personajes en portada (27 de noviembre de 2026)
 
