@@ -13,12 +13,12 @@ import { listShelvesWithBookCounts } from "@/lib/catalog/shelf-counts";
 import { isRentalOnly } from "@/lib/rental";
 import { WHATSAPP_SCHOOL_MESSAGE } from "@/lib/whatsapp";
 
-import griny from "@/public/images/Mascota Griny verde menta kawaii-1.png";
-import bolin from "@/public/images/Bolin kawaii con sonrisa rosada-2.png";
-import triani from "@/public/images/Triángulo Coral Sonriente-3.png";
-import senti from "@/public/images/Senti, la cápsula turquesa sonriente-4.png";
+import griny from "@/public/images/lazox-griny-verde-menta.png";
+import bolin from "@/public/images/lazox-bolin-sonrisa-rosada.png";
+import triani from "@/public/images/lazox-triani-triangulo-coral.png";
+import senti from "@/public/images/lazox-senti-capsula-turquesa.png";
 import trazaurusDinosaur from "@/public/images/trazaurus-rino.png";
-import yelli from "@/public/images/Yelli, la cápsula amarilla kawaii-6.png";
+import yelli from "@/public/images/lazox-yelli-capsula-amarilla.png";
 
 function HomeCharacter({ image, className }: { image: StaticImageData; className: string }) {
   return (
