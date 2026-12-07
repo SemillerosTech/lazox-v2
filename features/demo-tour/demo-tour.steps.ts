@@ -164,12 +164,17 @@ export const DEMO_TOUR_STEPS: DemoTourStep[] = [
     id: "order-confirmation",
     route: "/pedido/confirmacion-demo",
     target: '[data-tour="order-confirmation"]',
-    title: "Gracias. Su libro va en camino.",
+    title: "Así se verá la confirmación",
     description:
-      "En el sistema definitivo, la familia recibirá la confirmación de su compra y el acceso a la guía del libro. También podrá solicitar su factura.",
+      "En el sistema definitivo, la familia recibirá la confirmación de su compra y el acceso a la guía del libro. Esta confirmación es parte de la práctica: no se generó ningún pedido real.",
     side: "bottom",
     align: "center",
     action: "advance",
+    callout: {
+      label: "Práctica guiada",
+      text: "Esta confirmación es de práctica. No se realizó ningún cargo.",
+      tone: "demo",
+    },
   },
   {
     id: "unboxing",

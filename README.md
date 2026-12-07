@@ -112,7 +112,7 @@ recomendaciones inventadas**. Su estado es “selección en preparación”.
   demostración y no abre WhatsApp.
 - «Solicitar factura» usa `NEXT_PUBLIC_SHOPIFY_INVOICE_URL` y, si no existe, lleva a `/factura`.
 - `noindex, nofollow` global y `robots.txt` bloqueado mientras sea borrador.
-- Recorrido guiado de 16 pasos para la demostración ejecutiva, aislado y activado por variable.
+- Recorrido guiado de 16 pasos, público con la flag y con práctica de carrito también en Shopify.
 - Páginas «En preparación» para las rutas que aún no tienen contenido aprobado.
 - Integración con Shopify Storefront **activa como catálogo parcial en Vercel**: selección explícita de fuente
   (`local-draft` o `shopify`), transporte GraphQL de servidor, mapeo de productos, colecciones,
@@ -180,21 +180,21 @@ abre directamente y conserva su aviso de licencia pendiente.
 
 ## 6. Variables de entorno
 
-| Variable                            | Obligatoria  | Uso                                                                                                                      |
-| ----------------------------------- | ------------ | ------------------------------------------------------------------------------------------------------------------------ |
-| `NEXT_PUBLIC_WHATSAPP_NUMBER`       | No           | Número oficial con código de país, sin `+` ni espacios. Si está vacío, se muestra el panel de demostración.              |
-| `NEXT_PUBLIC_SITE_URL`              | No           | URL pública para el sitemap y metadatos canónicos.                                                                       |
-| `NEXT_PUBLIC_ENABLE_DEMO_TOUR`      | No           | `"true"` activa el recorrido guiado de demostración. Cualquier otro valor o su ausencia lo desactiva.                    |
-| `NEXT_PUBLIC_ENABLE_DUAL_PRICING`   | No           | `"true"` enciende los dos precios en la ficha. Debe quedar apagado para el público hasta la aprobación legal y contable. |
-| `NEXT_PUBLIC_SHOPIFY_INVOICE_URL`   | No           | URL del sistema de facturación de Shopify. Si está vacía, «Solicitar factura» lleva a `/factura`.                        |
-| `LAZOX_CATALOG_SOURCE`              | No           | `local-draft` (defecto) o `shopify`. Sin fallback silencioso.                                                            |
-| `SHOPIFY_STORE_DOMAIN`              | Para Shopify | Hostname canónico `*.myshopify.com`.                                                                                     |
-| `SHOPIFY_STOREFRONT_PRIVATE_TOKEN`  | Para Shopify | Token privado de Storefront API. **Solo servidor**, nunca `NEXT_PUBLIC_*`.                                               |
-| `SHOPIFY_STOREFRONT_API_VERSION`    | No           | Formato `YYYY-MM`; por defecto `2026-10`.                                                                                |
-| `LAZOX_ENABLE_CART`                 | No           | `"true"` habilita mutaciones del carrito Shopify. Hoy cerrado.                                                           |
-| `LAZOX_ENABLE_CHECKOUT`             | No           | `"true"` permite devolver `checkoutUrl`. Hoy cerrado.                                                                    |
-| `LAZOX_TRUST_PROXY`                 | No           | `"true"` reenvía la IP del comprador a Shopify desde un proxy de confianza.                                              |
-| `LAZOX_ALLOW_LOCAL_DRAFT_ON_VERCEL` | No           | `"true"` permite desplegar el borrador local. Sin ella, un despliegue con `local-draft` falla.                           |
+| Variable                            | Obligatoria  | Uso                                                                                                                         |
+| ----------------------------------- | ------------ | --------------------------------------------------------------------------------------------------------------------------- |
+| `NEXT_PUBLIC_WHATSAPP_NUMBER`       | No           | Número oficial con código de país, sin `+` ni espacios. Si está vacío, se muestra el panel de demostración.                 |
+| `NEXT_PUBLIC_SITE_URL`              | No           | URL pública para el sitemap y metadatos canónicos.                                                                          |
+| `NEXT_PUBLIC_ENABLE_DEMO_TOUR`      | No           | `"true"` publica el recorrido guiado de uso. Funciona con `local-draft` y con `shopify`. Cualquier otro valor lo desactiva. |
+| `NEXT_PUBLIC_ENABLE_DUAL_PRICING`   | No           | `"true"` enciende los dos precios en la ficha. Debe quedar apagado para el público hasta la aprobación legal y contable.    |
+| `NEXT_PUBLIC_SHOPIFY_INVOICE_URL`   | No           | URL del sistema de facturación de Shopify. Si está vacía, «Solicitar factura» lleva a `/factura`.                           |
+| `LAZOX_CATALOG_SOURCE`              | No           | `local-draft` (defecto) o `shopify`. Sin fallback silencioso.                                                               |
+| `SHOPIFY_STORE_DOMAIN`              | Para Shopify | Hostname canónico `*.myshopify.com`.                                                                                        |
+| `SHOPIFY_STOREFRONT_PRIVATE_TOKEN`  | Para Shopify | Token privado de Storefront API. **Solo servidor**, nunca `NEXT_PUBLIC_*`.                                                  |
+| `SHOPIFY_STOREFRONT_API_VERSION`    | No           | Formato `YYYY-MM`; por defecto `2026-10`.                                                                                   |
+| `LAZOX_ENABLE_CART`                 | No           | `"true"` habilita mutaciones del carrito Shopify. Hoy cerrado.                                                              |
+| `LAZOX_ENABLE_CHECKOUT`             | No           | `"true"` permite devolver `checkoutUrl`. Hoy cerrado.                                                                       |
+| `LAZOX_TRUST_PROXY`                 | No           | `"true"` reenvía la IP del comprador a Shopify desde un proxy de confianza.                                                 |
+| `LAZOX_ALLOW_LOCAL_DRAFT_ON_VERCEL` | No           | `"true"` permite desplegar el borrador local. Sin ella, un despliegue con `local-draft` falla.                              |
 
 `NEXT_PUBLIC_*` se incorpora en tiempo de build. Defina esas variables antes de `pnpm dev` o
 `pnpm build`.
@@ -268,6 +268,7 @@ app/
       revision/catalogo/      Diagnóstico interno de la fuente de catálogo
     guias/[slug]/             Guía pública en borrador, sin shell de tienda
     guias/[slug]/descargar/   Versión imprimible
+  api/demo-tour/book/         Libro de práctica del recorrido, cargado bajo demanda
   sitemap.ts                  Sitemap público, condicionado a NEXT_PUBLIC_SITE_URL
   error.tsx                   Error boundary de aplicación
   global-error.tsx            Error boundary global
@@ -276,7 +277,7 @@ components/                   Componentes compartidos de UI
 features/
   demo-tour/                  Recorrido guiado aislado, cargado solo con la flag activa
 lib/
-  cart/                       Store, persistencia y pedido de demostración
+  cart/                       Store, práctica del recorrido, persistencia y pedido de demostración
   catalog/                    Contrato CatalogRepository, adaptador local y Shopify
   data/                       Datos editoriales provisionales
   shopify/                    Configuración, transporte, consultas, mapeo y carrito
@@ -299,8 +300,8 @@ scripts/check-shopify.mjs     Comprobación de configuración por terminal
 - **Shopify solo en servidor.** `lib/shopify/*` importa `server-only`; el token privado nunca llega
   al navegador. El HTML enriquecido se sanea con `sanitize-html` antes de renderizarse.
 - **Carrito de demostración separado.** El carrito real de Shopify está preparado en servidor y
-  cerrado por flags. En modo `shopify`, `CartProvider` se monta deshabilitado y el recorrido de
-  demostración no se carga.
+  cerrado por flags. En modo `shopify`, `CartProvider` se monta deshabilitado salvo durante el
+  recorrido, que enciende el carrito de práctica y lo apaga al salir.
 - **Carrito externo.** `lib/cart/cart-store.ts` usa `useSyncExternalStore` para evitar parpadeos de
   hidratación y compartir estado entre páginas.
 - **Precio en centavos.** `43500` representa `$435 MXN`; nunca use números flotantes para dinero.
@@ -318,6 +319,7 @@ scripts/check-shopify.mjs     Comprobación de configuración por terminal
 - `lib/data/recommendations.ts`: recomendación interna provisional de `EST-03`.
 - `lib/data/pricing-preview.ts`: libro de prueba para la vista interna de dos precios.
 - `lib/catalog/index.ts`: selección explícita entre el borrador local y Shopify.
+- `lib/catalog/demo-guide.ts`: excepción temporal de la guía de Inseparables con el recorrido activo.
 - `lib/catalog/local-draft.ts`: adaptador del borrador sobre `lib/data/`.
 - `lib/catalog/shopify.ts`: adaptador de Storefront API.
 - `lib/shopify/`: configuración, transporte, consultas, mapeo, diagnóstico y carrito cerrado.
@@ -343,6 +345,8 @@ pendiente en `TODO.md`.
 - Este flujo existe **solo** en `local-draft`. En modo `shopify`, `CartProvider` se monta con
   `enabled={false}`, la ficha muestra «Compra no disponible» y `/carrito` y `/compra/demo` muestran
   un estado vacío neutral. El carrito real de Shopify está preparado pero cerrado en servidor.
+  La única excepción es la práctica guiada del recorrido (sección 10.1), que lo enciende mientras
+  corre y lo apaga al salir.
 - La etiqueta obligatoria es:
 
   > Demostración: no se realizará ningún cargo ni se generará un pedido real.
@@ -350,29 +354,39 @@ pendiente en `TODO.md`.
 No convierta este flujo en una compra real sin integrar antes el checkout, pedidos, correo y
 cumplimiento legal correspondientes.
 
-### 10.1 Recorrido guiado de demostración
+### 10.1 Recorrido guiado de uso
 
-El recorrido para Gero vive en `features/demo-tour/` y está aislado del resto de la aplicación.
+El recorrido vive en `features/demo-tour/` y es público cuando la flag está encendida. No es una
+demostración privada: enseña a una persona a usar la tienda real, con Inseparables como ejemplo.
 
-- **Activación:** solo se muestra si `NEXT_PUBLIC_ENABLE_DEMO_TOUR=true` en el entorno de
-  `pnpm dev` o de `pnpm build`. Con `false`, vacío o ausente no se monta el controlador, no aparece
-  el botón y no se carga Driver.js.
+- **Activación:** se muestra con `NEXT_PUBLIC_ENABLE_DEMO_TOUR=true`, sin importar la fuente de
+  catálogo. Con `false`, vacío o ausente no se monta el controlador, no aparece el botón y no se
+  carga Driver.js. El valor se fija en el build.
+- **Una sola fuente:** funciona igual con `local-draft` y con `shopify`. En Shopify, el libro de
+  práctica se pide al iniciar el recorrido a `/api/demo-tour/book`; el layout no consulta Shopify
+  durante el build.
+- **Práctica guiada:** al iniciar se enciende un modo de práctica que habilita el carrito de
+  demostración con el Inseparables real. Al salir, terminar o recargar se apaga y el carrito queda
+  vacío. Fuera del recorrido, `/carrito` y `/compra/demo` conservan su estado neutral.
+- **Guía:** mientras Shopify no publique la guía, el recorrido usa la guía local de Inseparables en
+  `/guias/inseparables` y su versión imprimible. Es una excepción explícita limitada a ese libro
+  (`lib/catalog/demo-guide.ts`) que desaparece cuando la guía exista en Shopify o la flag se apague.
 - **Inicio:** el botón “Iniciar recorrido de muestra” está visible cuando la flag está activa.
   Al comenzar desde cualquier ruta, vuelve a la portada y arranca en el paso 1. Nunca se inicia
   automáticamente.
 - **Reinicio y salida:** “Salir” cierra el recorrido en cualquier paso; “Finalizar recorrido” lo
-  cierra al terminar. Ambos limpian overlays, listeners y el paso guardado. No hay reanudación
-  automática después de recargar la página.
+  cierra al terminar. Ambos limpian overlays, listeners, el paso guardado, el carrito de práctica y
+  el modo activo. No hay reanudación automática después de recargar la página.
 - **Navegación:** son 16 pasos por las rutas reales. “Anterior” y “Siguiente” pueden cruzar de
   página; el controlador espera el elemento `data-tour` correspondiente antes de abrir el popover.
 - **Interacción bloqueada:** mientras el recorrido está activo, la página y el área resaltada no
   reciben clics ni toques. Solo responden los controles del popover.
-- **Guía:** el paso entra directamente a la guía pública, sin contraseña.
-- **WhatsApp:** el paso muestra el mensaje preparado dentro del popover y desactiva la interacción
-  con el botón real. No abre WhatsApp, no usa un número inventado y no envía nada.
+- **Guía y WhatsApp:** el paso de la guía entra sin contraseña. El de WhatsApp muestra el mensaje
+  preparado dentro del popover, desactiva el botón real y no envía nada.
 - **Carrito:** el paso de compra agrega Inseparables con cantidad 1 usando el store existente.
-- **Checkout:** el paso de pago crea la misma orden de demostración del checkout, la guarda en
-  `sessionStorage`, vacía el carrito y abre la confirmación. No hay cobro, correo ni pedido real.
+- **Checkout y confirmación:** el paso de pago crea la orden de demostración, la guarda en
+  `sessionStorage`, vacía el carrito y abre la confirmación. El paso 14 dice “Así se verá la
+  confirmación” y recuerda que es práctica: no hay cobro, correo, envío ni pedido real.
 - **Estado del recorrido:** solo se guarda el identificador del paso en
   `sessionStorage` (`lazox:demo-tour:v1`). Nunca se guardan datos personales, de pago o del carrito.
 - **Último paso:** popover centrado sin elemento resaltado. Ofrece “Finalizar recorrido” y, como
@@ -527,7 +541,7 @@ Además, compruebe manualmente los flujos de demostración en `local-draft`:
 1. Importe el repositorio en Vercel.
 2. Configure **Root Directory** en `.`: este repositorio contiene `package.json` en la raíz.
 3. Conserve `NEXT_PUBLIC_SITE_URL` y las variables de contacto y factura que ya estén aprobadas.
-   Use `NEXT_PUBLIC_ENABLE_DEMO_TOUR=false` para el catálogo parcial de Shopify.
+   Defina `NEXT_PUBLIC_ENABLE_DEMO_TOUR=true` para publicar el recorrido de uso; `false` lo oculta.
 4. Deje `NEXT_PUBLIC_ENABLE_DUAL_PRICING=false` hasta la aprobación legal y contable.
 5. Production y Preview usan `LAZOX_CATALOG_SOURCE=shopify`, `SHOPIFY_STORE_DOMAIN`,
    `SHOPIFY_STOREFRONT_API_VERSION` y `SHOPIFY_STOREFRONT_PRIVATE_TOKEN` (sensible y solo servidor).

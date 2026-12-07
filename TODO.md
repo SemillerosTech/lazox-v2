@@ -5,7 +5,25 @@
 > **Regla:** no marque una tarea como completada sin verificarla. Al cerrar una tarea, agregue una
 > nota breve con la fecha y la evidencia (comando, ruta o aprobación recibida).
 
-**Última actualización:** 5 de diciembre de 2026.
+**Última actualización:** 6 de diciembre de 2026.
+
+## Recorrido público con Shopify (6 de diciembre de 2026)
+
+- [x] Montar el recorrido con `NEXT_PUBLIC_ENABLE_DEMO_TOUR=true` sin exigir `local-draft`.
+      Evidencia: `app/(site)/layout.tsx`.
+- [x] Práctica guiada: el carrito de demostración se enciende solo mientras corre el recorrido y se
+      vacía al salir, terminar o recargar. Evidencia: `lib/cart/practice-mode.tsx`,
+      `lib/cart/cart-context.tsx`, `features/demo-tour/demo-tour-provider.tsx`.
+- [x] Cargar el Inseparables real de Shopify al iniciar el recorrido desde
+      `/api/demo-tour/book`, sin consultar Shopify durante el build.
+- [x] Servir la guía local de Inseparables mientras Shopify no la publique, solo con la flag del
+      recorrido. Evidencia: `lib/catalog/demo-guide.ts`.
+- [x] Ajustar el paso 14 a “Así se verá la confirmación” y recordar que es práctica.
+- [x] Recorrido completo de 16 pasos verificado en Chrome headless contra Shopify local: rutas
+      correctas, carrito vacío al finalizar y orden de demostración guardada. Formato, lint, tipos,
+      pruebas y build correctos el 6 de diciembre de 2026.
+- [ ] Configurar `NEXT_PUBLIC_ENABLE_DEMO_TOUR=true` en Production y redesplegar. El `.env.local`
+      quedó con `LAZOX_CATALOG_SOURCE=shopify`; las credenciales no se versionan.
 
 ## Personajes en portada (27 de noviembre de 2026)
 
@@ -18,7 +36,16 @@
 - [x] Conservar los PNG originales y sus proporciones, optimizados con `next/image`, sin añadir
       interacción ni anuncios al lector de pantalla. Chrome a 320, 390, 768 y 1440 px: seis
       imágenes cargadas y sin overflow. Formato, lint y tipos correctos.
-- [ ] Build sigue bloqueado por el fallo previo de Google Fonts / `next/font`.
+- [x] Renombrar los cinco PNG de personajes a nombres ASCII descriptivos
+      (`lazox-griny-verde-menta.png`, `lazox-bolin-sonrisa-rosada.png`,
+      `lazox-triani-triangulo-coral.png`, `lazox-senti-capsula-turquesa.png` y
+      `lazox-yelli-capsula-amarilla.png`) el 5 de diciembre de 2026. Los imports con acentos
+      descompuestos (NFD) no resolvían en Linux/Vercel; ahora las rutas que genera `next/image`
+      también son ASCII. `pnpm build` correcto tras reintentar por el aviso de seguridad de
+      Next.js.
+- [x] Build correcto el 5 de diciembre de 2026; el fallo de Google Fonts / `next/font` no se
+      reprodujo. El primer intento se detiene por el aviso de seguridad de Next 16.4.2 y el
+      segundo compila.
 
 ## Tarjetas con libros de colores (26 de noviembre de 2026)
 
@@ -281,9 +308,10 @@ publicado en el canal Headless y no se creó ningún carrito real.
       `lib/shopify/mappers.ts`, `app/globals.css`.
 - [x] Carrito Shopify preparado y cerrado por flags de servidor; cookie `httpOnly`. Evidencia:
       `lib/shopify/cart.ts`, `app/actions/cart.ts`.
-- [x] Modo `shopify` deshabilita compras en ficha, carrito y checkout; el recorrido de demostración
-      no se monta. Evidencia: `app/(site)/layout.tsx`, `components/book-purchase.tsx`,
-      `app/(site)/(shell)/carrito/cart-page.tsx`,
+- [x] Modo `shopify` deshabilita compras en ficha, carrito y checkout fuera del recorrido.
+      Actualizado el 6 de diciembre de 2026: el recorrido sí se monta con la flag y enciende una
+      práctica temporal del carrito. Evidencia: `app/(site)/layout.tsx`,
+      `components/book-purchase.tsx`, `app/(site)/(shell)/carrito/cart-page.tsx`,
       `app/(site)/(shell)/compra/demo/checkout-demo.tsx`.
 - [x] Diagnóstico interno `/revision/catalogo` y comando `pnpm shopify:check`. Evidencia:
       `app/(site)/(shell)/revision/catalogo/page.tsx`, `scripts/check-shopify.mjs`.
@@ -549,7 +577,7 @@ Estas decisiones bloquean varias tareas. No las resuelva por su cuenta:
       subió a `bottom-20` para no quedar bajo el indicador de desarrollo de Next.js. Los 16 pasos
       del recorrido se probaron en Chrome.
 
-> Ejecutar solo cuando el recorrido para Gero ya no se necesite. No retirar el carrito, el checkout
+> Ejecutar solo cuando el recorrido de uso ya no se necesite. No retirar el carrito, el checkout
 > de demostración, la guía pública ni la vista de precios.
 
 - [ ] Quitar `NEXT_PUBLIC_ENABLE_DEMO_TOUR` de `.env.example`, de Vercel y de los entornos locales.
@@ -563,7 +591,7 @@ Estas decisiones bloquean varias tareas. No las resuelva por su cuenta:
 - [ ] Buscar restos con
       `grep -RIn "demo-tour\\|data-tour\\|driver.js\\|NEXT_PUBLIC_ENABLE_DEMO_TOUR" app components features lib README.md TODO.md .env.example`.
 - [ ] Verificar que no queden popovers, overlays, listeners ni CSS del recorrido en ninguna ruta.
-- [ ] Retirar la sección «Recorrido guiado de demostración» del `README.md` y esta lista de limpieza
+- [ ] Retirar la sección «Recorrido guiado de uso» del `README.md` y esta lista de limpieza
       una vez completada.
 - [ ] Ejecutar `pnpm format:check`, `pnpm lint`, `pnpm typecheck`, `pnpm build` y repetir el flujo
       manual de carrito, checkout, confirmación, guía y WhatsApp.

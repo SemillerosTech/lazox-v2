@@ -5,9 +5,10 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import type { Driver } from "driver.js";
 
 import { useCart } from "@/lib/cart/cart-context";
-import { getCartSnapshot, setCartQuantity } from "@/lib/cart/cart-store";
+import { clearCart, getCartSnapshot, setCartQuantity } from "@/lib/cart/cart-store";
 import { createDemoOrder, saveDemoOrder } from "@/lib/cart/demo-order";
-import type { DemoOrderLine } from "@/lib/types";
+import { usePracticeMode } from "@/lib/cart/practice-mode";
+import type { Book, DemoOrderLine } from "@/lib/types";
 
 import { DemoTourButton } from "./demo-tour-button";
 import { DemoTourNotice } from "./demo-tour-notice";
@@ -56,6 +57,20 @@ function clearPersistedStep(): void {
 }
 
 /**
+ * Trae el Inseparables real de la fuente activa. Se pide al iniciar el
+ * recorrido para que el build no dependa de Shopify.
+ */
+async function fetchPracticeBook(): Promise<Book> {
+  const response = await fetch("/api/demo-tour/book", { cache: "no-store" });
+  if (!response.ok) throw new Error("demo-tour-book");
+
+  const payload = (await response.json()) as { book?: Book };
+  if (!payload.book) throw new Error("demo-tour-book");
+
+  return payload.book;
+}
+
+/**
  * Controlador del recorrido. Vive dentro de CartProvider y no envuelve la
  * aplicación: solo monta el botón y, cuando corresponde, el popover de Driver.
  */
@@ -63,6 +78,7 @@ export function DemoTourProvider() {
   const router = useRouter();
   const pathname = usePathname();
   const { items, subtotal, clear, add } = useCart();
+  const { start: startPractice, stop: stopPractice } = usePracticeMode();
 
   const [isRunning, setIsRunning] = useState(false);
   const [isStarting, setIsStarting] = useState(false);
@@ -87,6 +103,18 @@ export function DemoTourProvider() {
   const homeHandlerRef = useRef<() => void>(() => {});
   const stepChangeHandlerRef = useRef<StepHandler>(() => {});
   const destroyedHandlerRef = useRef<(reason: string) => void>(() => {});
+
+  // Mantienen estable stopTour aunque cambie el estado del carrito o de la práctica.
+  const clearRef = useRef(clear);
+  const stopPracticeRef = useRef(stopPractice);
+
+  useEffect(() => {
+    clearRef.current = clear;
+  });
+
+  useEffect(() => {
+    stopPracticeRef.current = stopPractice;
+  });
 
   useEffect(() => {
     pathnameRef.current = pathname;
@@ -126,6 +154,9 @@ export function DemoTourProvider() {
     setIsStarting(false);
     resetTourState();
     destroyDriver();
+    // Al salir o terminar, la práctica se apaga y el carrito queda vacío.
+    clearRef.current();
+    stopPracticeRef.current();
   }, [destroyDriver, resetTourState]);
 
   const pauseWithNotice = useCallback(
@@ -220,6 +251,11 @@ export function DemoTourProvider() {
     resetTourState();
 
     try {
+      const practiceBook = await fetchPracticeBook();
+      // Cada recorrido empieza con el carrito vacío, aunque haya quedado algo
+      // de una práctica anterior interrumpida por una recarga.
+      clearCart();
+      startPractice(practiceBook);
       const driverModule = await import("./demo-tour-driver");
       driverFactoryRef.current = driverModule.createDemoTourDriver;
 
@@ -239,6 +275,7 @@ export function DemoTourProvider() {
     } catch {
       isRunningRef.current = false;
       setIsRunning(false);
+      stopPractice();
       setNotice({
         kind: "error",
         title: "No pudimos cargar el recorrido",
@@ -250,7 +287,7 @@ export function DemoTourProvider() {
       isStartingRef.current = false;
       setIsStarting(false);
     }
-  }, [beginNavigation, resetTourState, router]);
+  }, [beginNavigation, resetTourState, router, startPractice, stopPractice]);
 
   const handleNext = useCallback(
     (index: number) => {
@@ -353,9 +390,9 @@ export function DemoTourProvider() {
       }
 
       driverRef.current = null;
-      resetTourState();
+      stopTour();
     },
-    [resetTourState],
+    [stopTour],
   );
 
   const handleHome = useCallback(() => {

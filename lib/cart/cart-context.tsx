@@ -23,6 +23,7 @@ import {
   setCartQuantity,
   subscribeToCart,
 } from "./cart-store";
+import { usePracticeMode } from "./practice-mode";
 
 interface CartContextValue {
   itemCount: number;
@@ -51,11 +52,20 @@ export function CartProvider({
   enabled?: boolean;
 }) {
   const snapshot = useSyncExternalStore(subscribeToCart, getCartSnapshot, getCartServerSnapshot);
+  const practice = usePracticeMode();
 
-  const bookIndex = useMemo(() => new Map(books.map((book) => [book.id, book])), [books]);
+  // El catálogo de Shopify mantiene la compra cerrada; el recorrido guiado
+  // enciende el carrito de práctica solo mientras está en marcha.
+  const isEnabled = enabled || practice.isActive;
+
+  const bookIndex = useMemo(() => {
+    const index = new Map(books.map((book) => [book.id, book]));
+    if (practice.book) index.set(practice.book.id, practice.book);
+    return index;
+  }, [books, practice.book]);
 
   const items = useMemo<CartLineItem[]>(() => {
-    if (!enabled) return [];
+    if (!isEnabled) return [];
 
     return snapshot.items.flatMap((line) => {
       const book = bookIndex.get(line.bookId);
@@ -74,7 +84,7 @@ export function CartProvider({
         },
       ];
     });
-  }, [snapshot.items, bookIndex, enabled]);
+  }, [snapshot.items, bookIndex, isEnabled]);
 
   const itemCount = useMemo(() => items.reduce((total, item) => total + item.quantity, 0), [items]);
 
@@ -82,41 +92,41 @@ export function CartProvider({
 
   const add = useCallback(
     (bookId: string, quantity?: number, priceOption?: PriceOption) => {
-      if (!enabled) return;
+      if (!isEnabled) return;
       const book = bookIndex.get(bookId);
       if (book) addToCart(book, quantity, priceOption);
     },
-    [enabled, bookIndex],
+    [isEnabled, bookIndex],
   );
 
   const setQuantity = useCallback(
     (bookId: string, quantity: number) => {
-      if (!enabled) return;
+      if (!isEnabled) return;
       setCartQuantity(bookId, quantity);
     },
-    [enabled],
+    [isEnabled],
   );
 
   const setPriceOption = useCallback(
     (bookId: string, priceOption: PriceOption) => {
-      if (!enabled) return;
+      if (!isEnabled) return;
       setCartPriceOption(bookId, priceOption);
     },
-    [enabled],
+    [isEnabled],
   );
 
   const remove = useCallback(
     (bookId: string) => {
-      if (!enabled) return;
+      if (!isEnabled) return;
       removeFromCart(bookId);
     },
-    [enabled],
+    [isEnabled],
   );
 
   const clear = useCallback(() => {
-    if (!enabled) return;
+    if (!isEnabled) return;
     clearCart();
-  }, [enabled]);
+  }, [isEnabled]);
 
   const value = useMemo<CartContextValue>(
     () => ({
@@ -124,7 +134,7 @@ export function CartProvider({
       itemCount,
       subtotal,
       isHydrated: snapshot.hydrated,
-      isEnabled: enabled,
+      isEnabled,
       add,
       setQuantity,
       setPriceOption,
@@ -136,7 +146,7 @@ export function CartProvider({
       itemCount,
       subtotal,
       snapshot.hydrated,
-      enabled,
+      isEnabled,
       add,
       setQuantity,
       setPriceOption,

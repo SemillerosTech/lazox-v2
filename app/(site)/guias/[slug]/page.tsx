@@ -5,6 +5,7 @@ import { Download, Printer } from "lucide-react";
 
 import { Logo } from "@/components/logo";
 import { catalog, catalogSource } from "@/lib/catalog";
+import { isDemoTourEnabled } from "@/lib/catalog/demo-guide";
 import { buttonClasses } from "@/lib/styles";
 
 export const dynamic = "force-dynamic";
@@ -37,7 +38,8 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
   const book = guide.bookSlug ? await catalog.getBook(guide.bookSlug) : null;
   const downloadHref = guide.downloadUrl;
   const printableHref = `/guias/${guide.slug}/descargar`;
-  const canPrint = catalogSource === "local-draft" || Boolean(guide.contentHtml);
+  const canPrint =
+    catalogSource === "local-draft" || Boolean(guide.contentHtml) || isDemoTourEnabled();
 
   return (
     <div className="min-h-screen bg-background text-brand-ink">
