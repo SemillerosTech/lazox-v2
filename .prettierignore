@@ -7,3 +7,6 @@ next-env.d.ts
 public
 # Documento de referencia de Gero: se conserva tal como se recibió.
 docs
+
+# Archivos editoriales originales: conservar su contenido literal.
+content/reading-guides

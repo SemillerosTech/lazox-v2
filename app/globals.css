@@ -221,3 +221,71 @@
     font-weight: 800;
   }
 }
+
+/* Tablas y lectura de las guías editoriales, incluidas sus versiones imprimibles. */
+.guide-markdown {
+  overflow-wrap: anywhere;
+}
+
+.guide-markdown h2 {
+  margin-top: 2.5rem;
+}
+
+.guide-markdown .guide-table {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.guide-markdown table {
+  width: 100%;
+  min-width: 32rem;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.guide-markdown th,
+.guide-markdown td {
+  padding: 0.75rem;
+  border: 1px solid var(--color-border);
+  text-align: left;
+  vertical-align: top;
+}
+
+.guide-markdown th {
+  background: var(--color-brand-mint);
+  font-weight: 800;
+}
+
+@media print {
+  .guide-markdown .guide-table {
+    overflow: visible;
+  }
+
+  .guide-markdown table {
+    min-width: 0;
+    table-layout: fixed;
+    font-size: 9pt;
+  }
+
+  .guide-markdown tr,
+  .guide-markdown blockquote {
+    break-inside: avoid;
+  }
+
+  .guide-markdown h2,
+  .guide-markdown h3 {
+    break-after: avoid;
+  }
+}
+
+@media print {
+  .guide-summary .guide-markdown > * + * {
+    margin-top: 0.75rem;
+  }
+
+  .guide-summary .guide-markdown h2 {
+    margin-top: 1.25rem;
+    font-size: 15pt;
+  }
+}

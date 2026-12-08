@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Download, Printer } from "lucide-react";
 
+import { ReadingGuidePage } from "@/components/reading-guide-page";
 import { Logo } from "@/components/logo";
 import { catalog, catalogSource } from "@/lib/catalog";
 import { isDemoTourEnabled } from "@/lib/catalog/demo-guide";
@@ -34,6 +35,7 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
   const guide = await catalog.getGuide(slug);
 
   if (!guide) notFound();
+  if (guide.editions) return <ReadingGuidePage guide={guide} />;
 
   const book = guide.bookSlug ? await catalog.getBook(guide.bookSlug) : null;
   const downloadHref = guide.downloadUrl;

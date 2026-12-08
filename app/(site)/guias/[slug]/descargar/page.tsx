@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { redirect, notFound } from "next/navigation";
 
 import { Logo } from "@/components/logo";
 import { PrintGuideButton } from "@/components/print-guide-button";
@@ -41,6 +41,7 @@ export default async function GuideDownloadPage({ params }: { params: Promise<{ 
   const guide = await catalog.getGuide(slug);
 
   if (!guide) notFound();
+  if (guide.editions) redirect(`/guias/${guide.slug}/resumida/descargar`);
 
   return (
     <div className="min-h-screen bg-background text-brand-ink">

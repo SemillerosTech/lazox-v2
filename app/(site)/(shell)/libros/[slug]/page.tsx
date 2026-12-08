@@ -3,8 +3,8 @@ import Link from "next/link";
 import Image from "next/image";
 import { isRentalOnly } from "@/lib/rental";
 import { notFound } from "next/navigation";
-import { Download } from "lucide-react";
 
+import { GuideDownloadLinks } from "@/components/guide-download-links";
 import { BookCover } from "@/components/book-cover";
 import { BookPurchase } from "@/components/book-purchase";
 import { Breadcrumbs } from "@/components/breadcrumbs";
@@ -165,9 +165,7 @@ export default async function BookPage({ params }: { params: Promise<{ slug: str
           </div>
           {guide && (
             <div className="mt-4">
-              <ButtonLink href={`/guias/${guide.slug}/descargar`} variant="outline">
-                Descargar la guía · sin registro
-              </ButtonLink>
+              <GuideDownloadLinks slug={guide.slug} hasEditions={Boolean(guide.editions)} />
             </div>
           )}
         </section>
@@ -181,10 +179,7 @@ export default async function BookPage({ params }: { params: Promise<{ slug: str
           </p>
           <div className="mt-4 flex flex-wrap gap-3">
             {guide && (
-              <ButtonLink href={`/guias/${guide.slug}`} variant="outline">
-                <Download className="h-4 w-4" aria-hidden="true" />
-                Descargar la guía
-              </ButtonLink>
+              <GuideDownloadLinks slug={guide.slug} hasEditions={Boolean(guide.editions)} />
             )}
             <WhatsAppInquiry
               label="Avisarme cuando vuelva"
@@ -197,6 +192,7 @@ export default async function BookPage({ params }: { params: Promise<{ slug: str
         <BookPurchase
           book={book}
           guideSlug={guide?.slug}
+          hasGuideEditions={Boolean(guide?.editions)}
           purchasesEnabled={catalogSource === "local-draft"}
         />
       )}

@@ -23,7 +23,8 @@ export default async function GuidesPage() {
       <header className="mt-6">
         <h1 className="text-4xl font-extrabold text-brand-ink md:text-5xl">Guías</h1>
         <p className="mt-3 max-w-2xl text-lg text-muted-foreground">
-          Cada libro viene con preguntas para conversarlo en casa.
+          Elija una guía resumida para conversar en familia o una completa para docentes y
+          mediadores. Las guías están disponibles sin registro.
         </p>
       </header>
 
@@ -45,7 +46,7 @@ export default async function GuidesPage() {
                 className="block rounded-3xl border-2 border-border bg-background p-6 transition hover:border-brand-pink hover:shadow-lg"
               >
                 <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-brand-pink">
-                  Guía para conversar en familia
+                  {guide.editions ? "Guía resumida y completa" : "Guía para conversar en familia"}
                 </p>
                 <h2 className="mt-2 text-2xl font-extrabold text-brand-ink">{guide.title}</h2>
                 {guide.author && (

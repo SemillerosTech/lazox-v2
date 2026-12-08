@@ -1,5 +1,6 @@
 import { getCatalogSource } from "@/lib/shopify/config";
 
+import { withReadingGuides } from "./reading-guides";
 import { withDemoGuideFallback } from "./demo-guide";
 import { localDraftCatalog } from "./local-draft";
 import { shopifyCatalog } from "./shopify";
@@ -16,9 +17,11 @@ export type { CatalogRepository } from "./types";
  *
  * Con el recorrido guiado encendido, la guía de Inseparables se sirve desde el
  * borrador local mientras Shopify no la publique. Es una excepción explícita
- * limitada a ese libro (ver ./demo-guide.ts).
+ * limitada a ese libro (ver ./demo-guide.ts). Además, withReadingGuides incorpora
+ * explícitamente el paquete editorial versionado en ambos modos (ver lib/guides/README.md).
  */
 export const catalogSource = getCatalogSource();
 
-export const catalog: CatalogRepository =
-  catalogSource === "shopify" ? withDemoGuideFallback(shopifyCatalog) : localDraftCatalog;
+export const catalog: CatalogRepository = withReadingGuides(
+  catalogSource === "shopify" ? withDemoGuideFallback(shopifyCatalog) : localDraftCatalog,
+);

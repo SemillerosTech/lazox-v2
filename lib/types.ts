@@ -105,6 +105,11 @@ export interface Guide {
     status: "pending" | "confirmed";
   };
   status?: string;
+  editions?: {
+    resumida: { markdown: string; editorialStatus: string };
+    completa: { markdown: string; editorialStatus: string };
+  };
+  editorialNote?: string;
 }
 
 export interface EditorialRecommendation {

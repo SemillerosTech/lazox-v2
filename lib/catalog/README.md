@@ -99,3 +99,16 @@ para contar los títulos que efectivamente renderiza cada estante. Mantiene el o
 y propaga los errores de lectura, sin convertirlos en ceros. Incluye libros agotados.
 Portada e índice utilizan este conteo para deshabilitar las tarjetas vacías; no se usa
 `Shelf.bookSlugs` como contador de Shopify porque su mapeo inicial está vacío.
+
+## Paquete editorial de guías (8 de diciembre de 2026)
+
+El catálogo público se compone además con `withReadingGuides()`: fuente editorial explícita de
+22 títulos y 44 versiones incluida en la aplicación, tanto en Shopify como en el borrador local.
+No es un fallback del transporte ni añade productos. Las guías existentes conservan sus slugs
+públicos; los libros reciben ambas versiones por coincidencia única de su título íntegro con el
+paquete. Se conserva el contenido de Shopify para guías ajenas al paquete. Los métodos del
+adaptador Shopify y su diagnóstico de metaobjetos siguen describiendo solo esa fuente remota.
+
+`Guide.editions` contiene `resumida` y `completa`; `editorialNote` lleva las advertencias específicas.
+Los Markdown originales y su actualización se documentan en [`../guides/README.md`](../guides/README.md).
+La instrucción antigua de secciones vacías aplica al borrador previo, no al nuevo paquete aportado.

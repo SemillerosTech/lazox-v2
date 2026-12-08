@@ -57,6 +57,21 @@ estante en el catálogo activo. Los estantes con cero libros aparecen más claro
 enlace y con `aria-disabled`; recuperan su enlace al recibir libros. Se cuentan títulos, incluidos
 los agotados, sin confundir cantidad de libros con inventario. Esto aplica a portada e índice.
 
+## Guías resumidas y completas (8 de diciembre de 2026)
+
+Se integraron 42 Markdown recuperados de «Preparar guías Markdown» y dos versiones de
+Inseparables preparadas con su contenido existente: 22 títulos y 44 versiones. Cada título tiene
+selector, página resumida, página completa y descargas separadas para imprimir/guardar PDF y
+Markdown. Las resumidas incluyen Griny y Bolin; las completas conservan las partes B y C del
+paquete, sin la parte A. Inseparables todavía no tiene el contenido académico nuevo y lo indica.
+
+Los cuatro títulos con validación específica se muestran con aviso de borrador por decisión del
+usuario. Se mantienen la atribución, la licencia pendiente y `noindex`. El paquete editorial se
+incluye explícitamente en el catálogo de ambos modos, sin crear productos ni modificar Shopify.
+Los botones del libro, incluidos agotados y renta, ofrecen ambas versiones cuando existen.
+
+Fuentes, rutas y actualización: [`lib/guides/README.md`](./lib/guides/README.md).
+
 ## 1. Contexto del proyecto
 
 LAZOX trabaja con familias, escuelas y comunidades. La propuesta editorial organiza los libros en

@@ -5,7 +5,58 @@
 > **Regla:** no marque una tarea como completada sin verificarla. Al cerrar una tarea, agregue una
 > nota breve con la fecha y la evidencia (comando, ruta o aprobación recibida).
 
-**Última actualización:** 6 de diciembre de 2026.
+**Última actualización:** 8 de diciembre de 2026.
+
+## Portada en las guías resumidas (8 de diciembre de 2026)
+
+- [x] Mostrar junto al título la portada real del catálogo, con enlace a la ficha, solo en la
+      resumida y su vista imprimible. Sin portada disponible, conservar la guía sin imagen ficticia.
+      Mantener ambos personajes decorativos y la completa sin portada.
+- [x] Resolver el libro por referencia explícita o título completo único, respetando handles
+      distintos y descartando coincidencias ambiguas. Los errores del catálogo se propagan.
+- [x] Siete pruebas editoriales correctas; Chrome a 320, 390, 768 y 1440 px: portada cargada,
+      enlace al libro, ausencia de portada en la completa y en libros sin imagen, sin overflow.
+      PDF resumido de Inseparables comprobado en una página A4. Formato, lint y tipos correctos.
+- [ ] Build continúa bloqueado por el error local de Turbopack al abrir un puerto.
+
+## Escuchar las guías resumidas (8 de diciembre de 2026)
+
+- [ ] Añadir un botón «Escuchar guía» con lectura en español mediante la voz del navegador
+      (`SpeechSynthesis`), como primera opción propuesta. Iniciar solo al pulsarlo, con controles
+      para pausar, continuar, detener y ajustar la velocidad; detener al salir de la guía.
+- [ ] Comprobar voces disponibles y funcionamiento en móvil y escritorio. Si el navegador no
+      ofrece lectura compatible, conservar el texto accesible y explicar la disponibilidad.
+- [ ] Como alternativa futura, evaluar narraciones generadas previamente con IA o grabadas por
+      una persona para mantener una voz uniforme de LAZOX. Considerar costo y actualización del
+      audio cuando cambie el texto. No se ha contratado ni implementado ningún servicio.
+
+## Dos versiones de las guías (8 de diciembre de 2026)
+
+- [x] Recuperar y conservar los 42 Markdown originales de 21 libros; importar solo B y C,
+      sin la ficha interna A. Preparar dos versiones de Inseparables con el contenido existente,
+      autorizado por el usuario. No se inventaron secciones académicas.
+- [x] Mostrar los cuatro títulos señalados con avisos específicos de borrador, según la decisión
+      del usuario. Mantener licencia pendiente, atribución y `noindex` en lectura y descargas.
+- [x] Integrar selector, páginas y descargas independientes para resumida y completa, PDF mediante
+      impresión y archivo Markdown. Conservar enlaces antiguos y guías ajenas al paquete.
+      Conectar los dos botones en libros disponibles, agotados y renta sin modificar productos.
+- [x] Fuente editorial explícita compartida por ambos modos del catálogo; los archivos viajan
+      con el código a Vercel y no requieren cargas manuales a Shopify. Documentación en
+      `lib/guides/README.md` y comando reproducible `pnpm guides:prepare`.
+- [x] Incorporar Griny y Bolin solo en las resumidas, conservando el texto recibido.
+      Revisar pantalla e impresión en cuatro tamaños, con personajes cargados, títulos largos
+      y sin desbordamiento. PDF resumido de muestra: una página A4 con logotipo y atribución.
+- [x] Seis pruebas de integridad, tablas, saneado, avisos, coincidencias de títulos, slugs públicos
+      existentes y errores del catálogo; 15 pruebas Shopify y 12 de apertura correctas.
+- [x] Verificar 132 rutas de lectura/impresión/Markdown de 44 versiones, 404 de rutas inválidas,
+      enlaces anteriores, ambos botones de Inseparables y flujos de PDF y Markdown en Chrome a
+      320, 390, 768 y 1440 px. PDF completo de muestra revisado con tablas legibles.
+- [x] Formato, lint y typecheck correctos.
+- [ ] Build de producción bloqueado en este entorno: Google Fonts no se descarga en el modo
+      restringido; Turbopack falla al abrir un puerto y el intento con webpack falla en el
+      cargador de Google Fonts. Las rutas se comprobaron en el servidor de desarrollo existente.
+- [ ] Sustituir las dos adaptaciones de Inseparables cuando lleguen sus fichas nuevas.
+- [ ] Validación editorial definitiva y firma de licencia, sin inferirlas de esta integración.
 
 ## Recorrido público con Shopify (6 de diciembre de 2026)
 

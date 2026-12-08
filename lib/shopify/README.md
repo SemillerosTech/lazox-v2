@@ -496,3 +496,17 @@ Las fotos y el anfitrión cargados allí deben estar autorizados; no reutilizar 
 Inseparables en el borrador local tiene 48 páginas y año 2021 conforme al documento de apertura.
 La consulta directa a Storefront del 26 de noviembre confirmó los enteros `lazox.paginas=48` y
 `lazox.anio=2021`. No se agregan valores locales ocultos al modo Shopify.
+
+## Guías Markdown incluidas en la aplicación (8 de diciembre de 2026)
+
+El sitio incorpora ahora un paquete editorial explícito de 22 títulos, con dos versiones cada uno,
+mediante `withReadingGuides()`, por encima del adaptador elegido. Viaja en el despliegue y funciona
+con `LAZOX_CATALOG_SOURCE=shopify` sin escribir en Admin ni crear nuevos productos/metaobjetos.
+La fuente remota y sus errores se conservan; el diagnóstico sigue mostrando las entradas reales
+que devuelve Storefront. Una guía ya vinculada conserva su slug público y recibe las versiones
+por título; sin referencia previa, se enlaza el paquete por coincidencia única del título completo.
+
+Los títulos sin producto todavía tienen sus guías en `/guias`, sin inventar una ficha de compra.
+Las cuatro validaciones específicas se muestran con aviso por decisión del usuario; la licencia
+no se confirma automáticamente. Inseparables usa el texto existente hasta recibir sus fichas.
+Consultar [`../guides/README.md`](../guides/README.md) para fuentes y rutas.
