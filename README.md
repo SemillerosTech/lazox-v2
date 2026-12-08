@@ -19,6 +19,23 @@ confirmación y representación de la caja.
 > `TODO.md` es la lista viva de pendientes. La hoja de las 27 tarjetas está en
 > [`docs/lo-de-adentro-afuera.md`](./docs/lo-de-adentro-afuera.md).
 
+## Actualización de seguridad de Next.js (8 de diciembre de 2026)
+
+Next.js y `eslint-config-next` pasan de **16.4.2 a 16.5.1**, con `pnpm-lock.yaml` actualizado.
+Se ejecutó `pnpm exec next upgrade --agent=security`; su descarga auxiliar no terminó y se
+continuó con la evaluación oficial instalada (`prepareUpgrade`), que indicó 16.5.1 como destino.
+La comprobación posterior respondió: «No security update is needed for Next.js 16.5.1».
+No se cambiaron React, el gestor de paquetes ni los flags de compra o del recorrido.
+
+Formato, lint, tipos, las 37 pruebas existentes y **`pnpm build` pasan**. Los bloqueos de
+compilación registrados en secciones anteriores no se reprodujeron con 16.5.1. En la vista de
+producción local se verificaron la ayuda de descarga, el recorrido general de 17 pasos y las
+guías resumidas con portadas y PDF en móvil y escritorio. El servidor de desarrollo local se
+reinició con 16.5.1. El código actualizado debe desplegarse en Vercel para aplicar el cambio
+al sitio publicado.
+
+Aviso consultado: [publicación de seguridad de noviembre de Next.js](https://nextjs.org/blog/november-2026-security-release).
+
 ## Ajustes para la apertura del 30 de noviembre
 
 Implementación local del documento `docs/LAZOX-ajustes-codigo-30-noviembre.md`, revisada el

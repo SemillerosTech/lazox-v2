@@ -7,6 +7,20 @@
 
 **Última actualización:** 8 de diciembre de 2026.
 
+## Seguridad de Next.js (8 de diciembre de 2026)
+
+- [x] Actualizar Next.js y `eslint-config-next` de 16.4.2 a 16.5.1 con pnpm 11.5.1, conservando
+      React 19.3.1 y los cambios de guías que estaban pendientes. Lockfile sincronizado.
+- [x] Evaluación oficial de seguridad: destino recomendado 16.5.1; después de instalar, estado
+      `unaffected` y «No security update is needed for Next.js 16.5.1».
+- [x] Formato, lint, tipos, 37 pruebas y build de producción correctos. Los bloqueos previos de
+      Turbopack y fuentes registrados en este documento no se reprodujeron con la nueva versión.
+- [x] Chrome sobre producción local: ayuda de descarga a 320, 390, 768 y 1440 px; recorrido general
+      de 17 pasos a 390 y 1440 px; portadas, PDF y enlace al libro en cuatro tamaños. Sin errores
+      de página y con limpieza de overlays/carrito de práctica al terminar.
+- [x] Reiniciar el servidor local de desarrollo con Next.js 16.5.1, sin el aviso de actualización.
+- [ ] Confirmar el despliegue en Vercel después de publicar los commits de esta actualización.
+
 ## Fragmentos en el índice de guías (8 de diciembre de 2026)
 
 - [x] Mover «Guía resumida y completa» bajo el título «Guías». Las 22 tarjetas muestran el título
