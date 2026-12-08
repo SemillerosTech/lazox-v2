@@ -17,6 +17,7 @@ export function GuideDownloadLinks({
           <Link
             key={version}
             href={`/guias/${slug}/${version}/descargar`}
+            data-tour={version === "resumida" ? "product-guide-summary" : undefined}
             className={buttonClasses("outline", "w-full sm:w-auto")}
           >
             <Download className="h-4 w-4 shrink-0" aria-hidden="true" />

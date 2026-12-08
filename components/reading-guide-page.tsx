@@ -107,7 +107,10 @@ export function ReadingGuidePage({
         <GuideDraftNotice guide={guide} />
         {version && edition ? (
           <>
-            <div className="mt-6 flex flex-wrap items-center gap-3 print:hidden">
+            <div
+              className="mt-6 flex flex-wrap items-center gap-3 print:hidden"
+              data-tour="guide-download"
+            >
               {printable ? (
                 <PrintGuideButton />
               ) : (

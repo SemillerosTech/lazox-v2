@@ -8,6 +8,7 @@ export type DemoTourStepId =
   | "product-question"
   | "product-guide"
   | "guide-content"
+  | "guide-download"
   | "product-whatsapp"
   | "product-add-cart"
   | "cart-summary"

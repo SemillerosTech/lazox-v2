@@ -19,6 +19,18 @@
       PDF resumido de Inseparables comprobado en una página A4. Formato, lint y tipos correctos.
 - [ ] Build continúa bloqueado por el error local de Turbopack al abrir un puerto.
 
+## Recorrido adaptado a la guía resumida (8 de diciembre de 2026)
+
+- [x] Destacar el botón «Descargar guía resumida» en la ficha; abrir directamente la versión
+      `/guias/inseparables/resumida` y actualizar el texto del paso a su contenido actual.
+- [x] Añadir un paso en `/guias/inseparables/resumida/descargar` para mostrar impresión/PDF
+      y Markdown, sin dispararlos durante la práctica. El recorrido tiene ahora 17 pasos.
+- [x] Chrome a 390 y 1440 px: los 17 pasos completos, rutas y elementos correctos, progreso,
+      navegación hacia atrás desde la descarga, regreso al libro y limpieza al finalizar.
+      Formato, lint y tipos correctos.
+- [ ] Build conserva el bloqueo local de Turbopack al abrir un puerto (`Operation not permitted`),
+      ajeno a este cambio; la comprobación funcional se realizó en el servidor local existente.
+
 ## Escuchar las guías resumidas (8 de diciembre de 2026)
 
 - [ ] Añadir un botón «Escuchar guía» con lectura en español mediante la voz del navegador

@@ -85,21 +85,32 @@ export const DEMO_TOUR_STEPS: DemoTourStep[] = [
   {
     id: "product-guide",
     route: "/libros/inseparables",
-    target: '[data-tour="product-guide"]',
-    title: "Una guía para acompañar la lectura",
+    target: '[data-tour="product-guide-summary"]',
+    title: "La guía resumida para leer en familia",
     description:
-      "Cada libro tendrá su propia guía. Es gratuita, no requiere registro y se puede consultar antes de comprar.",
+      "Ahora puede elegir entre una guía resumida para familias y una completa para docentes y mediadores. Ambas se consultan sin registro. En este recorrido conoceremos la resumida.",
     side: "left",
     align: "center",
     action: "advance",
   },
   {
     id: "guide-content",
-    route: "/guias/inseparables",
+    route: "/guias/inseparables/resumida",
     target: '[data-tour="guide-content"]',
-    title: "La conversación puede empezar aquí",
+    title: "Una lectura breve para conversar",
     description:
-      "Esta es la página de la guía de Inseparables. Por ahora reúne el contenido aprobado de la tarjeta del libro; la guía definitiva ocupará esta misma dirección.",
+      "Esta es la guía resumida de Inseparables, acompañada por los personajes de Lazox. Reúne la sinopsis, la pregunta para conversar y la regla de conversación del contenido existente. La versión completa se consulta por separado.",
+    side: "bottom",
+    align: "start",
+    action: "advance",
+  },
+  {
+    id: "guide-download",
+    route: "/guias/inseparables/resumida/descargar",
+    target: '[data-tour="guide-download"]',
+    title: "Guarde la guía para otro momento",
+    description:
+      "Puede imprimir la guía resumida o elegir «Guardar como PDF» en la ventana de impresión. También puede descargar el archivo Markdown. No necesita registrarse; durante el recorrido solo mostramos estas opciones.",
     side: "bottom",
     align: "start",
     action: "advance",

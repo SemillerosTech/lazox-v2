@@ -383,16 +383,17 @@ demostración privada: enseña a una persona a usar la tienda real, con Insepara
 - **Práctica guiada:** al iniciar se enciende un modo de práctica que habilita el carrito de
   demostración con el Inseparables real. Al salir, terminar o recargar se apaga y el carrito queda
   vacío. Fuera del recorrido, `/carrito` y `/compra/demo` conservan su estado neutral.
-- **Guía:** mientras Shopify no publique la guía, el recorrido usa la guía local de Inseparables en
-  `/guias/inseparables` y su versión imprimible. Es una excepción explícita limitada a ese libro
-  (`lib/catalog/demo-guide.ts`) que desaparece cuando la guía exista en Shopify o la flag se apague.
+- **Guía:** el recorrido destaca el botón de la resumida, abre `/guias/inseparables/resumida`
+  y después `/guias/inseparables/resumida/descargar` para explicar PDF y Markdown, sin iniciar
+  impresión ni descarga automáticamente. Usa las versiones del paquete editorial compartido
+  por ambos modos del catálogo; la completa permanece accesible fuera del recorrido.
 - **Inicio:** el botón “Iniciar recorrido de muestra” está visible cuando la flag está activa.
   Al comenzar desde cualquier ruta, vuelve a la portada y arranca en el paso 1. Nunca se inicia
   automáticamente.
 - **Reinicio y salida:** “Salir” cierra el recorrido en cualquier paso; “Finalizar recorrido” lo
   cierra al terminar. Ambos limpian overlays, listeners, el paso guardado, el carrito de práctica y
   el modo activo. No hay reanudación automática después de recargar la página.
-- **Navegación:** son 16 pasos por las rutas reales. “Anterior” y “Siguiente” pueden cruzar de
+- **Navegación:** son 17 pasos por las rutas reales. “Anterior” y “Siguiente” pueden cruzar de
   página; el controlador espera el elemento `data-tour` correspondiente antes de abrir el popover.
 - **Interacción bloqueada:** mientras el recorrido está activo, la página y el área resaltada no
   reciben clics ni toques. Solo responden los controles del popover.
@@ -400,7 +401,7 @@ demostración privada: enseña a una persona a usar la tienda real, con Insepara
   preparado dentro del popover, desactiva el botón real y no envía nada.
 - **Carrito:** el paso de compra agrega Inseparables con cantidad 1 usando el store existente.
 - **Checkout y confirmación:** el paso de pago crea la orden de demostración, la guarda en
-  `sessionStorage`, vacía el carrito y abre la confirmación. El paso 14 dice “Así se verá la
+  `sessionStorage`, vacía el carrito y abre la confirmación. El paso 15 dice “Así se verá la
   confirmación” y recuerda que es práctica: no hay cobro, correo, envío ni pedido real.
 - **Estado del recorrido:** solo se guarda el identificador del paso en
   `sessionStorage` (`lazox:demo-tour:v1`). Nunca se guardan datos personales, de pago o del carrito.
