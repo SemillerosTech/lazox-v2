@@ -7,6 +7,31 @@
 
 **Última actualización:** 8 de diciembre de 2026.
 
+## Fragmentos en el índice de guías (8 de diciembre de 2026)
+
+- [x] Mover «Guía resumida y completa» bajo el título «Guías». Las 22 tarjetas muestran el título
+      del libro y un fragmento literal de «De qué trata» de la resumida, de hasta 180 caracteres,
+      con puntos suspensivos; las guías anteriores usan su sinopsis o pregunta disponible.
+- [x] Chrome a 320, 390, 768 y 1440 px: subtítulo único, fragmentos en todas las tarjetas y sin
+      overflow; se conserva el primer enlace usado por la ayuda de descarga y el botón rosa.
+      Formato, lint y tipos correctos. Build mantiene el bloqueo local de Turbopack.
+
+## Ayuda de descarga desde el índice de guías (8 de diciembre de 2026)
+
+- [x] Añadir «¿Cómo descargar la guía?» junto a la presentación de `/guias`, solo cuando existe
+      una primera guía. El ejemplo utiliza su slug real y respeta el orden del listado.
+- [x] Recorrido independiente con Driver.js: tarjeta, elección de versión, resumida y guardado PDF.
+      Conservar tres pasos para una guía anterior sin versiones. Anterior, Salir, Escape y reintento.
+      El clic final explícito abre impresión; la navegación de pasos nunca la inicia por sí sola.
+- [x] Cargar controlador y estilos al pulsar la ayuda, sin depender de la flag del recorrido general,
+      sin activar práctica, sin consultar `/api/demo-tour/book` ni cambiar el carrito.
+- [x] Tres pruebas de rutas y versiones correctas. Chrome a 320, 390, 768 y 1440 px: primera guía
+      real («¡No me mires así!» en la prueba), cuatro pasos, Anterior, salida, Escape, impresión
+      únicamente al finalizar y popovers dentro de la pantalla. Error por elemento ausente y
+      reintento comprobados; el recorrido general continúa funcionando por separado.
+- [x] Formato, lint, tipos y siete pruebas editoriales correctos.
+- [ ] Build mantiene el bloqueo local de Turbopack al abrir un puerto (`Operation not permitted`).
+
 ## Portada en las guías resumidas (8 de diciembre de 2026)
 
 - [x] Mostrar junto al título la portada real del catálogo, con enlace a la ficha, solo en la

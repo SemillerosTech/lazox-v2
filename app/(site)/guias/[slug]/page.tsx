@@ -184,6 +184,7 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
           <div className="mt-10">
             <Link
               href={downloadHref ?? printableHref}
+              data-guide-download-tour="open-download"
               {...(downloadHref ? { target: "_blank", rel: "noopener noreferrer" } : {})}
               className={buttonClasses("outline", "w-full sm:w-auto")}
             >

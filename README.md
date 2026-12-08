@@ -424,6 +424,22 @@ Qué es real y qué es simulado:
 Para retirar la demostración cuando ya no se necesite, siga la sección de limpieza de
 [`TODO.md`](./TODO.md).
 
+### Ayuda para descargar guías (8 de diciembre de 2026)
+
+En `/guias`, el botón «¿Cómo descargar la guía?» abre una ayuda de Driver.js independiente
+al recorrido de compra. Usa la primera guía del listado real, sin fijar un título o slug.
+Acompaña por su tarjeta, el selector de versiones, la resumida y la pantalla para guardar PDF.
+El botón final «Imprimir o guardar PDF» abre el diálogo nativo solo por un clic explícito.
+Las guías anteriores sin versiones conservan su flujo de tres pasos.
+
+La ayuda es pública, no depende de `NEXT_PUBLIC_ENABLE_DEMO_TOUR`, no activa el carrito ni llama
+al libro de práctica. Driver.js y sus estilos se cargan al solicitarla. El proveedor se mantiene
+en el layout para permitir cambios de ruta, ofrece Anterior, Salir, Escape y reintento si falta
+un elemento. No se reanuda al recargar ni se imprime automáticamente al entrar a una página.
+El recorrido general conserva sus 17 pasos y su flag existente.
+
+Implementación: `features/guide-download-tour/`. Pruebas: `pnpm test:guide-download-tour`.
+
 ## 11. Guía
 
 - Ruta pública: `/guias/inseparables`.

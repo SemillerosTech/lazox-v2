@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 
+import { GuideDownloadTourProvider } from "@/features/guide-download-tour/guide-download.context";
 import { DemoTourMount } from "@/features/demo-tour/demo-tour-mount";
 import { CartProvider } from "@/lib/cart/cart-context";
 import { PracticeModeProvider } from "@/lib/cart/practice-mode";
@@ -18,8 +19,10 @@ export default async function SiteLayout({ children }: { children: ReactNode }) 
     <PracticeModeProvider>
       <CartProvider books={books} enabled={isLocalDraft}>
         <WhatsAppProvider>
-          {children}
-          <DemoTourMount enabled={demoTourEnabled} />
+          <GuideDownloadTourProvider>
+            {children}
+            <DemoTourMount enabled={demoTourEnabled} />
+          </GuideDownloadTourProvider>
         </WhatsAppProvider>
       </CartProvider>
     </PracticeModeProvider>

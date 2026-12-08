@@ -18,7 +18,8 @@
     "shopify:check": "node --env-file-if-exists=.env.local scripts/check-shopify.mjs",
     "test:opening": "node --conditions=react-server --test tests/opening-adjustments.test.mjs",
     "guides:prepare": "node scripts/prepare-reading-guides.mjs",
-    "test:reading-guides": "node --conditions=react-server --test tests/reading-guides.test.mjs"
+    "test:reading-guides": "node --conditions=react-server --test tests/reading-guides.test.mjs",
+    "test:guide-download-tour": "node --conditions=react-server --test tests/guide-download-tour.test.mjs"
   },
   "dependencies": {
     "driver.js": "^1.10.2",

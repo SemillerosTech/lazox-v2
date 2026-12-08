@@ -1,0 +1,10 @@
+.lazox-guide-download-tour .driver-popover-navigation-btns {
+  flex-wrap: wrap;
+}
+
+@media print {
+  .driver-overlay,
+  .lazox-guide-download-tour {
+    display: none !important;
+  }
+}

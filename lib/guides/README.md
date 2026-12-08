@@ -71,3 +71,18 @@ listas, citas, enlaces HTTP(S) y tablas. Escapa el HTML y sanea el resultado con
 Las tablas se desplazan dentro de su contenedor en móvil y se ajustan al ancho al imprimir.
 Si se incorporan nuevas construcciones Markdown, ampliar el renderizador y sus pruebas antes
 para evitar pérdida de contenido.
+
+## Tarjetas del índice
+
+«Guía resumida y completa» aparece una sola vez bajo el encabezado «Guías». Las tarjetas muestran
+un fragmento literal de la sección «De qué trata» de la resumida, limitado por palabra a 180
+caracteres y terminado en puntos suspensivos. Para guías anteriores sin edición resumida se usa
+la sinopsis o la pregunta disponible; no se inventa un texto de presentación.
+
+## Ayuda de descarga en el índice
+
+El botón «¿Cómo descargar la guía?» inicia un recorrido público independiente usando la primera
+entrada de `catalog.listGuides()`. Recorre elección, lectura resumida y guardado PDF, conservando
+el flujo anterior sin versiones cuando corresponda. El clic final abre el diálogo de impresión;
+no se descarga ni se imprime automáticamente al cambiar de paso. Funciona también con la flag
+del recorrido general apagada y no modifica el carrito. Ver `features/guide-download-tour/`.

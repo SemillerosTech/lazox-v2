@@ -116,6 +116,7 @@ export function ReadingGuidePage({
               ) : (
                 <Link
                   href={`/guias/${guide.slug}/${version}/descargar`}
+                  data-guide-download-tour="open-download"
                   className={buttonClasses("primary")}
                 >
                   Descargar guía {version}
@@ -181,7 +182,7 @@ export function ReadingGuidePage({
               Elija la guía resumida para una lectura breve en familia o la completa para consultar
               las secciones para familias y docentes.
             </p>
-            <div className="mt-8 grid gap-5 sm:grid-cols-2">
+            <div className="mt-8 grid gap-5 sm:grid-cols-2" data-guide-download-tour="versions">
               {(["resumida", "completa"] as const).map((item) => (
                 <section
                   key={item}
